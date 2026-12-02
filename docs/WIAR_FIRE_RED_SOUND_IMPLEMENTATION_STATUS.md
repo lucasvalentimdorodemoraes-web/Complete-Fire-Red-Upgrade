@@ -75,3 +75,31 @@ Decisão de implementação:
 ## Próxima ação técnica
 
 Localizar o arquivo real de nomes de golpes e os limites de arrays gerados pelo build. Depois disso, adicionar os 18 IDs e dados básicos em uma única alteração coordenada. Efeitos especiais como Feedback, Overtone, Discordant Field, Resonance Guard, Echoing Rhythm e Sonic Barrier continuarão separados até serem implementados no motor de batalha.
+
+
+## Descoberta confirmada — arquivos corretos dos nomes e descrições
+
+A busca anterior pelos nomes de golpes usava caminhos incorretos. A documentação oficial do CFRU confirma que:
+
+- `strings/attack_name_table.string` contém a tabela `gMoveNames`.
+- `strings/attack_descriptions.string` contém as descrições dos golpes.
+- `scripts/build.py` compila recursivamente os arquivos `.string` dentro de `strings/`.
+- O arquivo atual `attack_name_table.string` começa com `MAX_LENGTH=12` e `FILL_FF=True`; o cabeçalho C define `MOVE_NAME_LENGTH 12`.
+- O último nome presente é `Rapid Flow` para `MOVE_G_MAX_RAPID_FLOW_S` (ID `0x39A`).
+
+Fontes verificadas nesta branch:
+- `strings/attack_name_table.string` — SHA `92abd666f967aa953c1e71a33567416703ab29ae`.
+- `strings/attack_descriptions.string` — SHA `b0cb0be67f6e21cf1efb00d96a1b7c47be8287be`.
+- `include/constants/moves.h` — SHA `d4f05fcd7185684ea8343c5daa26ea40964b66ff`.
+
+### Bloqueio técnico antes de inserir os nomes
+
+Vários nomes aprovados para WIAR ultrapassam 12 caracteres (por exemplo, Vibrating Crash, Frequency Break, Discordant Field e Resonance Guard). O menu de batalha declara `gMoveNames[][MOVE_NAME_LENGTH + 1]` e copia os nomes para o texto exibido. Portanto, não basta aumentar `MAX_LENGTH`: é necessário verificar os limites dos buffers e a largura/rotina de exibição do menu antes de aumentar `MOVE_NAME_LENGTH`. Não foram adicionados IDs, nomes ou descrições ainda; nenhuma regra aprovada foi alterada.
+
+### Próxima implementação
+
+1. Auditar todos os usos de `MOVE_NAME_LENGTH` e o layout do menu de batalha.
+2. Definir uma solução segura para exibir os nomes completos aprovados.
+3. Reservar os IDs seguintes a `0x39A`, atualizar `LAST_MOVE_INDEX`/`MOVES_COUNT`, e adicionar nomes/descrições.
+4. Implementar separadamente os efeitos especiais dos 18 golpes e adicioná-los à tabela de golpes sonoros.
+5. Compilar e testar somente depois de os dados e scripts estarem consistentes.
