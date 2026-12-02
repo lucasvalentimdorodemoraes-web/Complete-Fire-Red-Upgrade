@@ -3848,6 +3848,17 @@ static u16 GetBasePower(struct DamageCalc* data)
 			break;
 	}
 
+	// Echoing Rhythm strengthens the user's next damaging sound move by 50%.
+	if (power > 0
+	&& move < MOVES_COUNT
+	&& gSpecialMoveFlags[move].gSoundMoves
+	&& gNewBS->EchoingRhythmReady[bankAtk])
+	{
+		power = (power * 3) / 2;
+		if (!(data->specialFlags & (FLAG_CHECKING_FROM_MENU | FLAG_AI_CALC)))
+			gNewBS->EchoingRhythmUsedThisTurn[bankAtk] = TRUE;
+	}
+
 	// Discordant Field weakens opposing sound-based attacks against this side by 25%.
 	if (move < MOVES_COUNT
 	&& gSpecialMoveFlags[move].gSoundMoves
