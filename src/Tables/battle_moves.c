@@ -15261,7 +15261,7 @@ const struct BattleMove gBattleMoves[] =
 
 	[MOVE_ECHOING_RHYTHM] =
 	{
-		.effect = EFFECT_HIT,
+		.effect = EFFECT_ATTACK_BLOCKERS,
 		.power = 0,
 		.type = TYPE_SOUND,
 		.accuracy = 0,
