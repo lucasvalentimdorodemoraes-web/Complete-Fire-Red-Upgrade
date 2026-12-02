@@ -779,6 +779,11 @@ static void SwapVanillaSideTimers(void)
 	SwapBytes(&gSideTimers[B_SIDE_PLAYER].followmeTarget, &gSideTimers[B_SIDE_OPPONENT].followmeTarget);
 }
 
+void SetDiscordantField(void)
+{
+	gNewBS->DiscordantFieldTimers[SIDE(gBankAttacker)] = 5;
+}
+
 void DoBattleFieldEffect(void)
 {
 	u32 i;
