@@ -15002,6 +15002,294 @@ const struct BattleMove gBattleMoves[] =
 		.z_move_effect = MAX_EFFECT_BYPASS_PROTECT,
 	}
 #endif
+
+	[MOVE_SONIC_BURST] =
+	{
+		.effect = EFFECT_HIT,
+		.power = 60,
+		.type = TYPE_SOUND,
+		.accuracy = 100,
+		.pp = 20,
+		.secondaryEffectChance = SPLIT_SPECIAL,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 100,
+		.split = 0,
+		.z_move_effect = 0
+	},
+
+	[MOVE_RESONANT_WAVE] =
+	{
+		.effect = EFFECT_SPECIAL_DEFENSE_DOWN_HIT,
+		.power = 75,
+		.type = TYPE_SOUND,
+		.accuracy = 100,
+		.pp = 15,
+		.secondaryEffectChance = SPLIT_SPECIAL,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 140,
+		.split = 20,
+		.z_move_effect = 0
+	},
+
+	[MOVE_ECHO_STRIKE] =
+	{
+		.effect = EFFECT_HIT,
+		.power = 50,
+		.type = TYPE_SOUND,
+		.accuracy = 100,
+		.pp = 20,
+		.secondaryEffectChance = SPLIT_PHYSICAL,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 100,
+		.split = 0,
+		.z_move_effect = 0
+	},
+
+	[MOVE_SHATTER_TONE] =
+	{
+		.effect = EFFECT_FLINCH_HIT,
+		.power = 85,
+		.type = TYPE_SOUND,
+		.accuracy = 95,
+		.pp = 10,
+		.secondaryEffectChance = SPLIT_SPECIAL,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 150,
+		.split = 20,
+		.z_move_effect = 0
+	},
+
+	[MOVE_VIBRATING_CRASH] =
+	{
+		.effect = EFFECT_RECOIL,
+		.power = 90,
+		.type = TYPE_SOUND,
+		.accuracy = 90,
+		.pp = 10,
+		.secondaryEffectChance = SPLIT_PHYSICAL,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 150,
+		.split = 0,
+		.z_move_effect = 0
+	},
+
+	[MOVE_SONIC_LANCE] =
+	{
+		.effect = EFFECT_HIT,
+		.power = 95,
+		.type = TYPE_SOUND,
+		.accuracy = 100,
+		.pp = 10,
+		.secondaryEffectChance = SPLIT_SPECIAL,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 175,
+		.split = 0,
+		.z_move_effect = 0
+	},
+
+	[MOVE_DISSONANT_ROAR] =
+	{
+		.effect = EFFECT_ATTACK_DOWN_HIT,
+		.power = 70,
+		.type = TYPE_SOUND,
+		.accuracy = 100,
+		.pp = 15,
+		.secondaryEffectChance = SPLIT_SPECIAL,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 120,
+		.split = 30,
+		.z_move_effect = 0
+	},
+
+	[MOVE_FREQUENCY_BREAK] =
+	{
+		.effect = EFFECT_SPEED_DOWN_HIT,
+		.power = 80,
+		.type = TYPE_SOUND,
+		.accuracy = 100,
+		.pp = 15,
+		.secondaryEffectChance = SPLIT_SPECIAL,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 140,
+		.split = 20,
+		.z_move_effect = 0
+	},
+
+	[MOVE_MUTE_PULSE] =
+	{
+		.effect = EFFECT_HIT,
+		.power = 0,
+		.type = TYPE_SOUND,
+		.accuracy = 100,
+		.pp = 15,
+		.secondaryEffectChance = SPLIT_STATUS,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 0,
+		.split = 0,
+		.z_move_effect = 0
+	},
+
+	[MOVE_FEEDBACK] =
+	{
+		.effect = EFFECT_HIT,
+		.power = 65,
+		.type = TYPE_SOUND,
+		.accuracy = 100,
+		.pp = 15,
+		.secondaryEffectChance = SPLIT_SPECIAL,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 120,
+		.split = 0,
+		.z_move_effect = 0
+	},
+
+	[MOVE_DAMPING_WAVE] =
+	{
+		.effect = EFFECT_SPEED_DOWN,
+		.power = 0,
+		.type = TYPE_SOUND,
+		.accuracy = 100,
+		.pp = 20,
+		.secondaryEffectChance = SPLIT_STATUS,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 0,
+		.split = 0,
+		.z_move_effect = 0
+	},
+
+	[MOVE_OVERTONE] =
+	{
+		.effect = EFFECT_FLINCH_HIT,
+		.power = 70,
+		.type = TYPE_SOUND,
+		.accuracy = 100,
+		.pp = 10,
+		.secondaryEffectChance = SPLIT_SPECIAL,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 120,
+		.split = 50,
+		.z_move_effect = 0
+	},
+
+	[MOVE_DISCORDANT_FIELD] =
+	{
+		.effect = EFFECT_HIT,
+		.power = 0,
+		.type = TYPE_SOUND,
+		.accuracy = 0,
+		.pp = 10,
+		.secondaryEffectChance = SPLIT_STATUS,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 0,
+		.split = 0,
+		.z_move_effect = 0
+	},
+
+	[MOVE_HARMONIC_FOCUS] =
+	{
+		.effect = EFFECT_SPECIAL_ATTACK_UP_2,
+		.power = 0,
+		.type = TYPE_SOUND,
+		.accuracy = 0,
+		.pp = 10,
+		.secondaryEffectChance = SPLIT_STATUS,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 0,
+		.split = 0,
+		.z_move_effect = 0
+	},
+
+	[MOVE_RESONANCE_GUARD] =
+	{
+		.effect = EFFECT_HIT,
+		.power = 0,
+		.type = TYPE_SOUND,
+		.accuracy = 0,
+		.pp = 10,
+		.secondaryEffectChance = SPLIT_STATUS,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 0,
+		.split = 0,
+		.z_move_effect = 0
+	},
+
+	[MOVE_RISING_PITCH] =
+	{
+		.effect = EFFECT_DEF_SPD_UP,
+		.power = 0,
+		.type = TYPE_SOUND,
+		.accuracy = 0,
+		.pp = 10,
+		.secondaryEffectChance = SPLIT_STATUS,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 0,
+		.split = 0,
+		.z_move_effect = 0
+	},
+
+	[MOVE_ECHOING_RHYTHM] =
+	{
+		.effect = EFFECT_HIT,
+		.power = 0,
+		.type = TYPE_SOUND,
+		.accuracy = 0,
+		.pp = 10,
+		.secondaryEffectChance = SPLIT_STATUS,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 0,
+		.split = 0,
+		.z_move_effect = 0
+	},
+
+	[MOVE_SONIC_BARRIER] =
+	{
+		.effect = EFFECT_PROTECT,
+		.power = 0,
+		.type = TYPE_SOUND,
+		.accuracy = 0,
+		.pp = 10,
+		.secondaryEffectChance = SPLIT_STATUS,
+		.target = MOVE_TARGET_SELECTED,
+		.priority = 0,
+		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
+		.z_move_power = 0,
+		.split = 0,
+		.z_move_effect = 0
+	}
 };
 
 #ifdef DYNAMAX_FEATURE
