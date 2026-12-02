@@ -5438,6 +5438,7 @@ FeintSkipBS:
 .global BS_231_AttackBlockers
 BS_231_AttackBlockers:
 	attackcanceler
+	jumpifmove MOVE_MUTE_PULSE MutePulseBS
 	jumpifmove MOVE_THROATCHOP ThroatChopBS
 	jumpifmove MOVE_EMBARGO EmbargoBS
 	jumpifmove MOVE_POWDER PowderBS
@@ -5510,6 +5511,16 @@ ThroatChopBS:
 	seteffectwithchancetarget
 	prefaintmoveendeffects 0x0
 	faintpokemonaftermove
+	goto BS_MOVE_END
+
+MutePulseBS:
+	jumpifbehindsubstitute BANK_TARGET FAILED_PRE
+	accuracycheck BS_MOVE_MISSED 0x0
+	attackstring
+	ppreduce
+	attackanimation
+	waitanimation
+	callasm SetThroatChopTimer
 	goto BS_MOVE_END
 
 @;@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
