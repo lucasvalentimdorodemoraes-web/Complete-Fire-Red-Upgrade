@@ -43,3 +43,11 @@ Os dois loops de análise de fraquezas em `src/build_pokemon.c` percorrem até `
 ## Aviso de validação
 
 As alterações acima foram gravadas na branch, mas ainda não foram compiladas. Esta é uma primeira implementação parcial dos dados do tipo, não uma versão jogável concluída. Antes de avançar para moves e Pokémon, é necessário terminar a auditoria de limites/listas fixas, recursos gráficos e fluxo de build.
+
+## Auditoria dos IDs dos novos golpes (etapa seguinte)
+
+- O último ID atualmente reservado é `MOVE_G_MAX_RAPID_FLOW_S = 0x39A`.
+- `LAST_MOVE_INDEX` aponta para esse ID e `MOVES_COUNT` é calculado como `LAST_MOVE_INDEX + 1` (atualmente `0x39B`).
+- Portanto, `0x39B` é o primeiro índice livre aparente, mas ainda não foi reservado nem usado.
+- Os 18 golpes aprovados não devem ser inseridos apenas em `moves.h`: também precisam de entradas em `gBattleMoves`, nomes localizados, flags especiais em `assembly/data/move_tables.json`, e validação dos arrays/rotinas que dependem de `MOVES_COUNT` e dos limites Z/Max/G-Max.
+- Os nomes de golpes têm limite de 12 caracteres em `MOVE_NAME_LENGTH`; alguns nomes aprovados ultrapassam esse limite e precisarão de abreviação de exibição ou ajuste do limite, sem alterar os nomes oficiais apresentados ao jogador sem decisão de design.
