@@ -10,7 +10,6 @@
 		"MOVE_SKYDROP",
 		"MOVE_FLYINGPRESS"
 	],
-
 	"gMeFirstBannedMoves": [
 		"MOVE_STRUGGLE",
 		"MOVE_BELCH",
@@ -24,7 +23,6 @@
 		"MOVE_MIRRORCOAT",
 		"MOVE_METALBURST"
 	],
-
 	"gCopycatBannedMoves": [
 		"MOVE_ASSIST",
 		"MOVE_BANEFULBUNKER",
@@ -69,7 +67,6 @@
 		"MOVE_WHIRLWIND",
 		"MOVE_OBSTRUCT"
 	],
-
 	"gInstructBannedMoves": [
 		"MOVE_INSTRUCT",
 		"MOVE_BIDE",
@@ -98,7 +95,6 @@
 		"MOVE_SOLARBEAM",
 		"MOVE_SOLARBLADE"
 	],
-
 	"gMetronomeBannedMoves": [
 		"MOVE_COUNTER",
 		"MOVE_MIMIC",
@@ -209,7 +205,6 @@
 		"MOVE_DARKVOID",
 		"MOVE_CHLOROBLAST"
 	],
-
 	"gAssistBannedMoves": [
 		"MOVE_ASSIST",
 		"MOVE_BANEFULBUNKER",
@@ -263,14 +258,12 @@
 		"MOVE_WHIRLWIND",
 		"MOVE_OBSTRUCT"
 	],
-
 	"gMimicBannedMoves": [
 		"MOVE_METRONOME",
 		"MOVE_STRUGGLE",
 		"MOVE_SKETCH",
 		"MOVE_MIMIC"
 	],
-
 	"gSleepTalkBannedMoves": [
 		"MOVE_ASSIST",
 		"MOVE_BELCH",
@@ -304,7 +297,6 @@
 		"MOVE_SOLARBEAM",
 		"MOVE_UPROAR"
 	],
-
 	"gParentalBondBannedMoves": [
 		"MOVE_FLING",
 		"MOVE_SELFDESTRUCT",
@@ -316,7 +308,6 @@
 		"MOVE_ICEBALL",
 		"MOVE_ROLLOUT"
 	],
-
 	"gSkyBattleBannedMoves": [
 		"MOVE_SLAM",
 		"MOVE_STOMP",
@@ -361,7 +352,6 @@
 		"MOVE_DRUMBEATING",
 		"MOVE_HEADLONGRUSH"
 	],
-
 	"gRaidBattleBannedMoves": [
 		"MOVE_BUGBITE",
 		"MOVE_COVET",
@@ -377,7 +367,6 @@
 		"MOVE_SUPERFANG",
 		"MOVE_THIEF"
 	],
-
 	"gRaidBattleBannedRaidMonMoves": [
 		"MOVE_MEMENTO",
 		"MOVE_HEALINGWISH",
@@ -401,7 +390,6 @@
 		"MOVE_MATBLOCK",
 		"MOVE_OBSTRUCT"
 	],
-
 	"gDynamaxBannedMoves": [
 		"MOVE_GRASSKNOT",
 		"MOVE_HEATCRASH",
@@ -411,7 +399,6 @@
 		"MOVE_WHIRLWIND",
 		"MOVE_SKYDROP"
 	],
-
 	"gSheerForceBoostedMoves": [
 		"MOVE_ACID",
 		"MOVE_ACIDSPRAY",
@@ -592,7 +579,6 @@
 		"MOVE_ZENHEADBUTT",
 		"MOVE_ZINGZAP"
 	],
-
 	"gPunchingMoves": [
 		"MOVE_COMETPUNCH",
 		"MOVE_MEGAPUNCH",
@@ -616,7 +602,6 @@
 		"MOVE_WICKEDBLOW",
 		"MOVE_SURGINGSTRIKES"
 	],
-
 	"gPulseAuraMoves": [
 		"MOVE_AURASPHERE",
 		"MOVE_DARKPULSE",
@@ -626,7 +611,6 @@
 		"MOVE_TERRAINPULSE",
 		"MOVE_WATERPULSE"
 	],
-
 	"gBitingMoves": [
 		"MOVE_BITE",
 		"MOVE_CRUNCH",
@@ -640,7 +624,6 @@
 		"MOVE_FISHIOUSREND",
 		"MOVE_LEECHFANG"
 	],
-
 	"gBallBombMoves": [
 		"MOVE_ACIDSPRAY",
 		"MOVE_AURASPHERE",
@@ -668,7 +651,6 @@
 		"MOVE_WEATHERBALL",
 		"MOVE_ZAPCANNON"
 	],
-
 	"gDanceMoves": [
 		"MOVE_SWORDSDANCE",
 		"MOVE_PETALDANCE",
@@ -682,7 +664,6 @@
 		"MOVE_CLANGOROUSSOUL",
 		"MOVE_VICTORYDANCE"
 	],
-
 	"gPowderMoves": [
 		"MOVE_COTTONSPORE",
 		"MOVE_MAGICPOWDER",
@@ -693,7 +674,6 @@
 		"MOVE_SPORE",
 		"MOVE_STUNSPORE"
 	],
-
 	"gSoundMoves": [
 		"MOVE_GROWL",
 		"MOVE_ROAR",
@@ -743,7 +723,6 @@
 		"MOVE_ECHOING_RHYTHM",
 		"MOVE_SONIC_BARRIER"
 	],
-
 	"gTailMoves": [
 		"MOVE_TAILWHIP",
 		"MOVE_IRONTAIL",
@@ -753,13 +732,11 @@
 		"MOVE_DRAGONTAIL",
 		"MOVE_TAILSLAP"
 	],
-
 	"gDrillMoves": [
 		"MOVE_DRILLPECK",
 		"MOVE_HORNDRILL",
 		"MOVE_DRILLRUN"
 	],
-
 	"gSubstituteBypassMoves": [
 		"MOVE_WHIRLWIND",
 		"MOVE_DISABLE",
@@ -813,7 +790,6 @@
 		"MOVE_TOXICSPIKES",
 		"MOVE_COACHING"
 	],
-
 	"gTypeChangeExceptionMoves": [
 		"MOVE_HIDDENPOWER",
 		"MOVE_JUDGMENT",
@@ -826,13 +802,12 @@
 		"MOVE_AURAWHEEL",
 		"MOVE_TERRAINPULSE"
 	],
-
 	"gIgnoreStatChangesMoves": [
 		"MOVE_SACREDSWORD",
 		"MOVE_CHIPAWAY",
-		"MOVE_DARKESTLARIAT"
+		"MOVE_DARKESTLARIAT",
+		"MOVE_SONIC_LANCE"
 	],
-
 	"gHighCriticalChanceMoves": [
 		"MOVE_KARATECHOP",
 		"MOVE_RAZORWIND",
@@ -860,14 +835,12 @@
 		"MOVE_ESPERWING",
 		"MOVE_CEASELESSEDGE"
 	],
-
 	"gAlwaysCriticalMoves": [
 		"MOVE_STORMTHROW",
 		"MOVE_FROSTBREATH",
 		"MOVE_SURGINGSTRIKES",
 		"MOVE_WICKEDBLOW"
 	],
-
 	"gMovesThatCallOtherMoves": [
 		"MOVE_ASSIST",
 		"MOVE_COPYCAT",
@@ -877,7 +850,6 @@
 		"MOVE_NATUREPOWER",
 		"MOVE_SLEEPTALK"
 	],
-
 	"gAlwaysHitWhenMinimizedMoves": [
 		"MOVE_BODYSLAM",
 		"MOVE_DRAGONRUSH",
@@ -889,7 +861,6 @@
 		"MOVE_DOUBLEIRONBASH",
 		"MOVE_MALICIOUS_MOONSAULT"
 	],
-
 	"gMoldBreakerMoves": [
 		"MOVE_MOONGEISTBEAM",
 		"MOVE_PHOTONGEYSER",
@@ -904,7 +875,6 @@
 		"MOVE_G_MAX_HYDROSNIPE_P",
 		"MOVE_G_MAX_HYDROSNIPE_S"
 	],
-
 	"gFlinchChanceMoves": [
 		"MOVE_STOMP",
 		"MOVE_ROLLINGKICK",
@@ -937,7 +907,6 @@
 		"MOVE_FIERYWRATH",
 		"MOVE_MOUNTAINGALE"
 	],
-
 	"gMovesCanUnfreezeAttacker": [
 		"MOVE_FLAMEWHEEL",
 		"MOVE_SACREDFIRE",
@@ -949,22 +918,18 @@
 		"MOVE_BURNUP",
 		"MOVE_PYROBALL"
 	],
-
 	"gMovesCanUnfreezeTarget": [
 		"MOVE_SCALD",
 		"MOVE_STEAMERUPTION",
 		"MOVE_SCORCHINGSANDS"
 	],
-
 	"gMovesThatChangePhysicality": [
 		"MOVE_PHOTONGEYSER",
 		"MOVE_LIGHT_THAT_BURNS_THE_SKY"
 	],
-
 	"gDoubleDamageOnStatus": [
 		"MOVE_HEX"
 	],
-
 	"gTwoToFiveStrikesMoves": [
 		"MOVE_ARMTHRUST",
 		"MOVE_BARRAGE",
@@ -983,7 +948,6 @@
 		"MOVE_TAILSLAP",
 		"MOVE_WATERSHURIKEN"
 	],
-
 	"gTwoStrikesMoves": [
 		"MOVE_BONEMERANG",
 		"MOVE_DOUBLEHIT",
@@ -995,7 +959,6 @@
 		"MOVE_GEARGRIND",
 		"MOVE_TWINEEDLE"
 	],
-
 	"gPercent25RecoilMoves": [
 		"MOVE_TAKEDOWN",
 		"MOVE_SUBMISSION",
@@ -1003,7 +966,6 @@
 		"MOVE_HEADCHARGE",
 		"MOVE_VIBRATING_CRASH"
 	],
-
 	"gPercent33RecoilMoves": [
 		"MOVE_DOUBLEEDGE",
 		"MOVE_VOLTTACKLE",
@@ -1012,18 +974,15 @@
 		"MOVE_WOODHAMMER",
 		"MOVE_WAVECRASH"
 	],
-
 	"gPercent50RecoilMoves": [
 		"MOVE_HEADSMASH",
 		"MOVE_LIGHTOFRUIN"
 	],
-
 	"gHalfMaxHealthRecoilMoves": [
 		"MOVE_MINDBLOWN",
 		"MOVE_STEELBEAM",
 		"MOVE_CHLOROBLAST"
 	],
-
 	"gIgnoreInAirMoves": [
 		"MOVE_GUST",
 		"MOVE_TWISTER",
@@ -1033,29 +992,24 @@
 		"MOVE_SMACKDOWN",
 		"MOVE_THOUSANDARROWS"
 	],
-
 	"gIgnoreUndergoundMoves": [
 		"MOVE_EARTHQUAKE",
 		"MOVE_MAGNITUDE",
 		"MOVE_FISSURE"
 	],
-
 	"gIgnoreUnderwaterMoves": [
 		"MOVE_SURF",
 		"MOVE_WHIRLPOOL"
 	],
-
 	"gAlwaysHitInRainMoves": [
 		"MOVE_THUNDER",
 		"MOVE_HURRICANE"
 	],
-
 	"gSpecialAttackPhysicalDamageMoves": [
 		"MOVE_PSYSHOCK",
 		"MOVE_PSYSTRIKE",
 		"MOVE_SECRETSWORD"
 	],
-
 	"gSpecialWholeFieldMoves": [
 		"MOVE_MAGNETICFLUX",
 		"MOVE_GEARUP",
@@ -1063,7 +1017,6 @@
 		"MOVE_ROTOTILLER",
 		"MOVE_GRAVITY"
 	],
-
 	"gAromaVeilProtectedMoves": [
 		"MOVE_DISABLE",
 		"MOVE_ATTRACT",
@@ -1072,7 +1025,6 @@
 		"MOVE_TAUNT",
 		"MOVE_HEALBLOCK"
 	],
-
 	"gMovesThatLiftProtectTable": [
 		"MOVE_FEINT",
 		"MOVE_HYPERSPACEFURY",
@@ -1080,7 +1032,6 @@
 		"MOVE_PHANTOMFORCE",
 		"MOVE_SHADOWFORCE"
 	],
-
 	"gRandomizerBanTable": [
 		"MOVE_NONE",
 		"MOVE_STRUGGLE",
