@@ -399,8 +399,9 @@ static u32 AccuracyCalcPassDefAbilityItemEffect(u16 move, u8 bankAtk, u8 bankDef
 	u8 moveSplit = CalcMoveSplit(move, bankAtk, bankDef);
 
 	u8 acc;
-	if (defAbility == ABILITY_UNAWARE || move == MOVE_ECHO_STRIKE)
-		acc = 6; // Echo Strike ignores the user's accuracy-stage drops.
+	if (defAbility == ABILITY_UNAWARE
+	|| (move == MOVE_ECHO_STRIKE && STAT_STAGE(bankAtk, STAT_STAGE_ACC) < 6))
+		acc = 6; // Echo Strike ignores accuracy drops but keeps accuracy boosts.
 	else
 		acc = STAT_STAGE(bankAtk, STAT_STAGE_ACC);
 
