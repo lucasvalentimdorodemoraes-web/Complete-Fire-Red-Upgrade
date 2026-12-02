@@ -15229,7 +15229,7 @@ const struct BattleMove gBattleMoves[] =
 
 	[MOVE_RESONANCE_GUARD] =
 	{
-		.effect = EFFECT_HIT,
+		.effect = EFFECT_FIELD_EFFECTS,
 		.power = 0,
 		.type = TYPE_SOUND,
 		.accuracy = 0,
