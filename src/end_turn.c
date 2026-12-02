@@ -439,6 +439,9 @@ u8 TurnBasedEffects(void)
 				break;
 
 			case ET_Wish:
+				if (gNewBS->SonicBarrierTimers[gActiveBattler] > 0)
+					--gNewBS->SonicBarrierTimers[gActiveBattler];
+
 				if(gNewBS->ElectrifyTimers[gActiveBattler]) //Cleared down here because necessary for Future Sight
 					--gNewBS->ElectrifyTimers[gActiveBattler];
 
