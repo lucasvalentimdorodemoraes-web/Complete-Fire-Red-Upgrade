@@ -3848,6 +3848,13 @@ static u16 GetBasePower(struct DamageCalc* data)
 			break;
 	}
 
+	// Discordant Field weakens opposing sound-based attacks against this side by 25%.
+	if (move < MOVES_COUNT
+	&& gSpecialMoveFlags[move].gSoundMoves
+	&& SIDE(bankAtk) != SIDE(bankDef)
+	&& gNewBS->DiscordantFieldTimers[SIDE(bankDef)] > 0)
+		power = (power * 3) / 4;
+
 	gBattleMovePower = power;
 	return power;
 }
