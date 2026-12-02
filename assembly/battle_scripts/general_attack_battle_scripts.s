@@ -5507,6 +5507,7 @@ FeintSkipBS:
 .global BS_231_AttackBlockers
 BS_231_AttackBlockers:
 	attackcanceler
+	jumpifmove MOVE_SONIC_BARRIER SonicBarrierBS
 	jumpifmove MOVE_MUTE_PULSE MutePulseBS
 	jumpifmove MOVE_THROATCHOP ThroatChopBS
 	jumpifmove MOVE_EMBARGO EmbargoBS
@@ -5580,6 +5581,15 @@ ThroatChopBS:
 	seteffectwithchancetarget
 	prefaintmoveendeffects 0x0
 	faintpokemonaftermove
+	goto BS_MOVE_END
+
+SonicBarrierBS:
+	attackcanceler
+	attackstring
+	ppreduce
+	attackanimation
+	waitanimation
+	callasm SetSonicBarrier
 	goto BS_MOVE_END
 
 MutePulseBS:
