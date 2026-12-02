@@ -3855,6 +3855,12 @@ static u16 GetBasePower(struct DamageCalc* data)
 	&& gNewBS->DiscordantFieldTimers[SIDE(bankDef)] > 0)
 		power = (power * 3) / 4;
 
+	if (move < MOVES_COUNT
+	&& gSpecialMoveFlags[move].gSoundMoves
+	&& SIDE(bankAtk) != SIDE(bankDef)
+	&& gNewBS->ResonanceGuardTimers[SIDE(bankDef)] > 0)
+		power /= 2;
+
 	gBattleMovePower = power;
 	return power;
 }
