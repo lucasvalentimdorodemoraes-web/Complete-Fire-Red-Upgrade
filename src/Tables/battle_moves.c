@@ -15133,7 +15133,7 @@ const struct BattleMove gBattleMoves[] =
 
 	[MOVE_MUTE_PULSE] =
 	{
-		.effect = EFFECT_HIT,
+		.effect = EFFECT_ATTACK_BLOCKERS,
 		.power = 0,
 		.type = TYPE_SOUND,
 		.accuracy = 100,
