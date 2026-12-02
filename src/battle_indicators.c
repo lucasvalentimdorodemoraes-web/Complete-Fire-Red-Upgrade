@@ -258,6 +258,7 @@ static const struct SpriteFrameImage sTypeIconPicTable[] =
 	[0x15] = 			type_icon_frame(CamomonsTypeIcons2Tiles, TYPE_MYSTERY),
 	[0x16] = 			type_icon_frame(CamomonsTypeIcons2Tiles, TYPE_MYSTERY),
 	[TYPE_FAIRY] = 		type_icon_frame(CamomonsTypeIconsTiles, TYPE_FAIRY),
+	[TYPE_SOUND] = 		type_icon_frame(CamomonsTypeIcons2Tiles, TYPE_MYSTERY), //Temporary placeholder until WIAR Sound icon asset is added
 };
 
 static const union AffineAnimCmd sSpriteAffineAnim_RaidShieldCreate[] =
