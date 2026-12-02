@@ -277,3 +277,8 @@ Restam os demais efeitos customizados e a validação completa do build.
 ## Overtone — implementação inicial
 
 O script de `EFFECT_FLINCH_HIT` agora direciona Overtone para um ramo próprio. Após causar dano, ele verifica os sete atributos de estágio do alvo (Attack, Defense, Speed, Sp. Atk, Sp. Def, Accuracy e Evasion). Se qualquer um estiver abaixo do estágio neutro (6), tenta aplicar flinch com a chance de 50% já definida nos dados do golpe. Se nenhum estiver reduzido, não tenta aplicar flinch. Verificação estática do código concluída; compilação e teste em ROM continuam pendentes.
+
+
+## Rising Pitch — implementação inicial
+
+Rising Pitch mantém o efeito de dados `EFFECT_DEF_SPD_UP`, mas agora recebe um desvio específico no script desse efeito. O ramo próprio aumenta Speed e Sp. Def em um estágio cada, em vez de Defense e Speed. Os outros golpes que usam o efeito 200 mantêm o comportamento original. Verificação estática concluída; build e teste na ROM ainda pendentes.
