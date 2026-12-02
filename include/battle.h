@@ -831,6 +831,7 @@ struct NewBattleStruct
 	u8 MoveBounceTargetCount;
 	u8 EchoedVoiceCounter;
 	u8 EchoedVoiceDamageScale;
+	u16 lastTurnMoves[MAX_BATTLERS_COUNT]; // Snapshot used by conditional moves such as Feedback
 	u8 DancerBankCount;
 	u8 CurrentTurnAttacker : 4;
 	u8 CurrentTurnTarget : 4;
