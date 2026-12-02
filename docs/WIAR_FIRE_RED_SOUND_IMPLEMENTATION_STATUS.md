@@ -142,3 +142,65 @@ Os efeitos nativos são apenas candidatos: é necessário verificar seus scripts
 ### Dados ainda não definidos na especificação aprovada
 
 A lista original não especificou PP para os 18 golpes e não especificou precisão para Feedback. Esses campos devem receber valores técnicos provisórios documentados ou ser confirmados antes de concluir os dados de batalha; não devem ser apresentados como valores originalmente aprovados.
+
+
+## Fechamento da auditoria dos 18 golpes — 2026-12-01
+
+### Confirmação dos arquivos reais
+
+Os caminhos corretos e atuais foram confirmados diretamente na branch:
+
+- `include/constants/moves.h`: constantes de IDs e `MOVE_NAME_LENGTH`.
+- `src/Tables/battle_moves.c`: tabela principal `gBattleMoves` e tabela de poderes Dynamax.
+- `strings/attack_name_table.string`: nomes indexados por ID, com `MAX_LENGTH=12`.
+- `strings/attack_descriptions.string`: descrições em inglês.
+- `assembly/data/attack_description_table.s`: ponteiros para descrições; a tabela termina no par de entradas do G-Max Rapid Flow.
+- `assembly/data/move_tables.json`: listas auxiliares, incluindo `gSoundMoves`, recoil e flags de comportamento.
+- `src/move_menu.c`: cópia de nomes para a interface de batalha.
+
+### O que foi confirmado sobre a interface
+
+O nome é armazenado em `gMoveNames[][MOVE_NAME_LENGTH + 1]`, com limite atual de 12 caracteres. A rotina de seleção copia o texto para `gDisplayedStringBattle` e chama `BattlePutTextOnWindow`. O buffer temporário de 300 bytes não resolve a limitação do array de nomes nem comprova que o retângulo da janela comporta 16 caracteres.
+
+A implementação correta precisa alterar e validar em conjunto:
+1. `MOVE_NAME_LENGTH` no header;
+2. `MAX_LENGTH` no arquivo de nomes;
+3. a janela/rotina original que desenha o nome no menu;
+4. quaisquer arrays, buffers ou rotinas que assumam nomes de 12 caracteres.
+
+A implementação não pode ser considerada concluída sem testar os nomes mais longos no menu real. O maior nome aprovado, `Vibrating Crash`, tem 15 letras (sem contar espaços como caracteres visuais adicionais na largura da fonte); `Discordant Field` e `Resonance Guard` também excedem o limite atual.
+
+### Auditoria dos efeitos nativos
+
+Os IDs de efeitos candidatos existem em `include/constants/battle_move_effects.h` e são despachados pela tabela `assembly/data/move_effect_table.s`. A existência do ID, por si só, não garante que o efeito corresponda integralmente à regra WIAR: a taxa secundária vem dos dados do golpe e alguns efeitos têm comportamento compartilhado com outros movimentos.
+
+| Golpe | Efeito candidato | Condição para aceitar |
+|---|---|---|
+| Sonic Burst | `EFFECT_HIT` | Dano direto simples |
+| Resonant Wave | `EFFECT_SPECIAL_DEFENSE_DOWN_HIT` | Confirmar chance de 20% no script |
+| Echo Strike | Nenhum efeito direto equivalente confirmado | Precisa ignorar somente penalidades de precisão próprias |
+| Shatter Tone | `EFFECT_FLINCH_HIT` | Definir chance secundária em 20% |
+| Vibrating Crash | `EFFECT_RECOIL` | Incluir no grupo de recoil de 25%, sem alterar os demais golpes |
+| Sonic Lance | Nenhum equivalente seguro confirmado | Precisa ignorar boosts de Sp. Def do alvo sem remover os boosts |
+| Dissonant Roar | `EFFECT_ATTACK_DOWN_HIT` | Confirmar chance de 30% no script |
+| Frequency Break | `EFFECT_SPEED_DOWN_HIT` | Confirmar chance de 20% no script |
+| Mute Pulse | Nenhum equivalente exato confirmado | Bloqueio de golpes sonoros por dois turnos |
+| Feedback | `EFFECT_HIT` + lógica condicional | Dobrar poder conforme o último golpe usado pelo alvo |
+| Damping Wave | `EFFECT_SPEED_DOWN` | Reduz Speed em um estágio |
+| Overtone | Lógica condicional | Flinch de 50% apenas se o alvo tiver atributo reduzido |
+| Discordant Field | Lógica de campo própria | Redução de 25% por cinco turnos contra golpes sonoros adversários |
+| Harmonic Focus | `EFFECT_SPECIAL_ATTACK_UP_2` | Aumenta Sp. Atk em dois estágios |
+| Resonance Guard | Lógica defensiva própria | Redução de 50% por cinco turnos contra golpes sonoros |
+| Rising Pitch | Lógica de aumento duplo | Aumenta Speed e Sp. Def em um estágio cada |
+| Echoing Rhythm | Lógica de próximo golpe | Próximo golpe sonoro do usuário recebe +50% de poder |
+| Sonic Barrier | Lógica de proteção seletiva | Bloqueia golpes sonoros durante um turno, não os demais |
+
+### Valores ainda ausentes
+
+Os 18 golpes ainda não têm PP definidos na especificação aprovada. Feedback também não tem precisão definida. Não foram preenchidos valores por suposição nesta branch.
+
+### Resultado desta etapa
+
+A auditoria dos arquivos, IDs, nomes, descrições, flags sonoras e dependências da interface está concluída. **A implementação dos 18 golpes não está concluída**: nenhum dos 18 IDs, nomes, descrições ou dados de batalha foi inserido nesta etapa, pois os efeitos especiais e a exibição de nomes longos ainda não estão validados. Não houve compilação nem teste em ROM.
+
+Para fechar a implementação de forma segura, ainda será necessário resolver a exibição dos nomes completos, definir os campos ausentes (PP e precisão de Feedback), implementar os nove comportamentos especiais e então integrar os 18 golpes em todas as tabelas relacionadas antes da compilação.
