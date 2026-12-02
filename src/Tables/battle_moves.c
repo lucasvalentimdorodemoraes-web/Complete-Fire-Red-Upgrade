@@ -15010,12 +15010,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 100,
 		.pp = 20,
-		.secondaryEffectChance = SPLIT_SPECIAL,
+		.secondaryEffectChance = 0,
 		.target = MOVE_TARGET_SELECTED,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 100,
-		.split = 0,
+		.split = SPLIT_SPECIAL,
 		.z_move_effect = 0
 	},
 
@@ -15026,12 +15026,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 100,
 		.pp = 15,
-		.secondaryEffectChance = SPLIT_SPECIAL,
+		.secondaryEffectChance = 20,
 		.target = MOVE_TARGET_SELECTED,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 140,
-		.split = 20,
+		.split = SPLIT_SPECIAL,
 		.z_move_effect = 0
 	},
 
@@ -15042,12 +15042,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 100,
 		.pp = 20,
-		.secondaryEffectChance = SPLIT_PHYSICAL,
+		.secondaryEffectChance = 0,
 		.target = MOVE_TARGET_SELECTED,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 100,
-		.split = 0,
+		.split = SPLIT_PHYSICAL,
 		.z_move_effect = 0
 	},
 
@@ -15058,12 +15058,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 95,
 		.pp = 10,
-		.secondaryEffectChance = SPLIT_SPECIAL,
+		.secondaryEffectChance = 20,
 		.target = MOVE_TARGET_SELECTED,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 150,
-		.split = 20,
+		.split = SPLIT_SPECIAL,
 		.z_move_effect = 0
 	},
 
@@ -15074,12 +15074,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 90,
 		.pp = 10,
-		.secondaryEffectChance = SPLIT_PHYSICAL,
+		.secondaryEffectChance = 0,
 		.target = MOVE_TARGET_SELECTED,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 150,
-		.split = 0,
+		.split = SPLIT_PHYSICAL,
 		.z_move_effect = 0
 	},
 
@@ -15090,12 +15090,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 100,
 		.pp = 10,
-		.secondaryEffectChance = SPLIT_SPECIAL,
+		.secondaryEffectChance = 0,
 		.target = MOVE_TARGET_SELECTED,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 175,
-		.split = 0,
+		.split = SPLIT_SPECIAL,
 		.z_move_effect = 0
 	},
 
@@ -15106,12 +15106,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 100,
 		.pp = 15,
-		.secondaryEffectChance = SPLIT_SPECIAL,
+		.secondaryEffectChance = 30,
 		.target = MOVE_TARGET_SELECTED,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 120,
-		.split = 30,
+		.split = SPLIT_SPECIAL,
 		.z_move_effect = 0
 	},
 
@@ -15122,12 +15122,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 100,
 		.pp = 15,
-		.secondaryEffectChance = SPLIT_SPECIAL,
+		.secondaryEffectChance = 20,
 		.target = MOVE_TARGET_SELECTED,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 140,
-		.split = 20,
+		.split = SPLIT_SPECIAL,
 		.z_move_effect = 0
 	},
 
@@ -15138,12 +15138,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 100,
 		.pp = 15,
-		.secondaryEffectChance = SPLIT_STATUS,
+		.secondaryEffectChance = 0,
 		.target = MOVE_TARGET_SELECTED,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 0,
-		.split = 0,
+		.split = SPLIT_STATUS,
 		.z_move_effect = 0
 	},
 
@@ -15154,12 +15154,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 100,
 		.pp = 15,
-		.secondaryEffectChance = SPLIT_SPECIAL,
+		.secondaryEffectChance = 0,
 		.target = MOVE_TARGET_SELECTED,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 120,
-		.split = 0,
+		.split = SPLIT_SPECIAL,
 		.z_move_effect = 0
 	},
 
@@ -15170,12 +15170,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 100,
 		.pp = 20,
-		.secondaryEffectChance = SPLIT_STATUS,
+		.secondaryEffectChance = 0,
 		.target = MOVE_TARGET_SELECTED,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 0,
-		.split = 0,
+		.split = SPLIT_STATUS,
 		.z_move_effect = 0
 	},
 
@@ -15186,12 +15186,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 100,
 		.pp = 10,
-		.secondaryEffectChance = SPLIT_SPECIAL,
+		.secondaryEffectChance = 50,
 		.target = MOVE_TARGET_SELECTED,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 120,
-		.split = 50,
+		.split = SPLIT_SPECIAL,
 		.z_move_effect = 0
 	},
 
@@ -15202,12 +15202,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 0,
 		.pp = 10,
-		.secondaryEffectChance = SPLIT_STATUS,
-		.target = MOVE_TARGET_SELECTED,
+		.secondaryEffectChance = 0,
+		.target = MOVE_TARGET_USER,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 0,
-		.split = 0,
+		.split = SPLIT_STATUS,
 		.z_move_effect = 0
 	},
 
@@ -15218,12 +15218,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 0,
 		.pp = 10,
-		.secondaryEffectChance = SPLIT_STATUS,
-		.target = MOVE_TARGET_SELECTED,
+		.secondaryEffectChance = 0,
+		.target = MOVE_TARGET_USER,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 0,
-		.split = 0,
+		.split = SPLIT_STATUS,
 		.z_move_effect = 0
 	},
 
@@ -15234,12 +15234,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 0,
 		.pp = 10,
-		.secondaryEffectChance = SPLIT_STATUS,
-		.target = MOVE_TARGET_SELECTED,
+		.secondaryEffectChance = 0,
+		.target = MOVE_TARGET_USER,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 0,
-		.split = 0,
+		.split = SPLIT_STATUS,
 		.z_move_effect = 0
 	},
 
@@ -15250,12 +15250,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 0,
 		.pp = 10,
-		.secondaryEffectChance = SPLIT_STATUS,
-		.target = MOVE_TARGET_SELECTED,
+		.secondaryEffectChance = 0,
+		.target = MOVE_TARGET_USER,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 0,
-		.split = 0,
+		.split = SPLIT_STATUS,
 		.z_move_effect = 0
 	},
 
@@ -15266,12 +15266,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 0,
 		.pp = 10,
-		.secondaryEffectChance = SPLIT_STATUS,
-		.target = MOVE_TARGET_SELECTED,
+		.secondaryEffectChance = 0,
+		.target = MOVE_TARGET_USER,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 0,
-		.split = 0,
+		.split = SPLIT_STATUS,
 		.z_move_effect = 0
 	},
 
@@ -15282,12 +15282,12 @@ const struct BattleMove gBattleMoves[] =
 		.type = TYPE_SOUND,
 		.accuracy = 0,
 		.pp = 10,
-		.secondaryEffectChance = SPLIT_STATUS,
-		.target = MOVE_TARGET_SELECTED,
+		.secondaryEffectChance = 0,
+		.target = MOVE_TARGET_USER,
 		.priority = 0,
 		.flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED,
 		.z_move_power = 0,
-		.split = 0,
+		.split = SPLIT_STATUS,
 		.z_move_effect = 0
 	}
 };
