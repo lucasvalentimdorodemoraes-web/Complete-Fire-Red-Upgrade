@@ -292,3 +292,17 @@ Sonic Barrier foi retirado do efeito genérico `EFFECT_PROTECT`, pois isso bloqu
 ## Feedback — implementação inicial
 
 Feedback agora dobra seu poder-base de 65 para 130 quando o alvo usou um golpe marcado como sonoro no turno anterior. Para evitar que a ordem dos ataques no turno atual altere a condição, o projeto salva uma cópia de `gLastUsedMoves` em `gNewBS->lastTurnMoves` no início da montagem da ordem de ações. A checagem usa a tabela `gSpecialMoveFlags[].gSoundMoves`, portanto acompanha a lista central de golpes sonoros. A condição não altera a exibição de poder no menu. Verificação estática dos três pontos de integração concluída; build e teste em ROM ainda pendentes.
+
+
+## Discordant Field — implementação funcional inicial (2026-12-01)
+
+Foi implementada a lógica central de Discordant Field na branch `wiar-dev`:
+
+- O golpe agora usa `EFFECT_FIELD_EFFECTS` e recebe um ramo próprio em `BS_228_FieldEffects`.
+- Ao ser usado, ativa um temporizador de cinco turnos no lado do usuário.
+- Enquanto ativo, golpes reconhecidos pela lista central `gSoundMoves` causam 25% menos poder-base quando atingem o lado protegido, desde que sejam ataques do lado adversário.
+- O temporizador é reduzido no fluxo de fim de turno para cada lado, sem interferir nos temporizadores nativos de Trick Room, Wonder Room ou Magic Room.
+
+Arquivos alterados: `include/battle.h`, `src/battle_script_util.c`, `src/damage_calc.c`, `src/end_turn.c`, `src/Tables/battle_moves.c` e `assembly/battle_scripts/general_attack_battle_scripts.s`.
+
+Limitações ainda abertas: a redução é aplicada ao poder-base (aproxima a redução de dano de 25%, sujeita aos arredondamentos e modificadores posteriores); ainda não há mensagem de texto exclusiva para a ativação/expiração. O código foi gravado, mas não compilado nem testado em batalha. Portanto, esta é uma implementação estática inicial, não uma confirmação de funcionamento em ROM.
