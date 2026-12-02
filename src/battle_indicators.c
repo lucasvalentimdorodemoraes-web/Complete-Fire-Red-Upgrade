@@ -1484,6 +1484,7 @@ void TryLoadTypeIcons(void)
 					case TYPE_MYSTERY:
 					case TYPE_ROOSTLESS:
 					case TYPE_BLANK:
+					case TYPE_SOUND:
 						spriteId = CreateSpriteAtEnd(&sTypeIconSpriteTemplate2, x, y, 0xFF);
 						break;
 					default:
