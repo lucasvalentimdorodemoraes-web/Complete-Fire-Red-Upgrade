@@ -196,7 +196,8 @@ bool8 ProtectAffects(u16 move, u8 bankAtk, u8 bankDef, bool8 set)
 	&& gSpecialMoveFlags[move].gSoundMoves
 	&& SIDE(bankAtk) != defSide)
 	{
-		gNewBS->missStringId[bankDef] = gBattleCommunication[6] = 1;
+		if (set)
+			gNewBS->missStringId[bankDef] = gBattleCommunication[6] = 1;
 		return TRUE;
 	}
 
