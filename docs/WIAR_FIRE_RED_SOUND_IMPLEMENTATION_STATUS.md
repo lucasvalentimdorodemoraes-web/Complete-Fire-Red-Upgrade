@@ -272,3 +272,8 @@ Restam os demais efeitos customizados e a validação completa do build.
 ## Mute Pulse — implementação inicial
 
 **Mute Pulse** agora usa o efeito de batalha `EFFECT_ATTACK_BLOCKERS` e um ramo próprio no script `BS_231_AttackBlockers`. O script verifica Substitute, faz a checagem de precisão, executa a animação e chama `SetThroatChopTimer`, reutilizando o bloqueio nativo de golpes sonoros do Throat Chop por dois turnos. A implementação foi verificada no código-fonte, mas ainda aguarda compilação e teste em batalha na ROM.
+
+
+## Overtone — implementação inicial
+
+O script de `EFFECT_FLINCH_HIT` agora direciona Overtone para um ramo próprio. Após causar dano, ele verifica os sete atributos de estágio do alvo (Attack, Defense, Speed, Sp. Atk, Sp. Def, Accuracy e Evasion). Se qualquer um estiver abaixo do estágio neutro (6), tenta aplicar flinch com a chance de 50% já definida nos dados do golpe. Se nenhum estiver reduzido, não tenta aplicar flinch. Verificação estática do código concluída; compilação e teste em ROM continuam pendentes.
