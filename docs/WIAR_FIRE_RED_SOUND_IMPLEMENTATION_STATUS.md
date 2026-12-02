@@ -306,3 +306,15 @@ Foi implementada a lógica central de Discordant Field na branch `wiar-dev`:
 Arquivos alterados: `include/battle.h`, `src/battle_script_util.c`, `src/damage_calc.c`, `src/end_turn.c`, `src/Tables/battle_moves.c` e `assembly/battle_scripts/general_attack_battle_scripts.s`.
 
 Limitações ainda abertas: a redução é aplicada ao poder-base (aproxima a redução de dano de 25%, sujeita aos arredondamentos e modificadores posteriores); ainda não há mensagem de texto exclusiva para a ativação/expiração. O código foi gravado, mas não compilado nem testado em batalha. Portanto, esta é uma implementação estática inicial, não uma confirmação de funcionamento em ROM.
+
+
+## Resonance Guard — implementação funcional inicial (2026-12-01)
+
+Resonance Guard agora possui um ramo próprio no efeito `EFFECT_FIELD_EFFECTS`:
+
+- Ativa uma proteção de cinco turnos para o lado do usuário.
+- Golpes marcados na lista `gSoundMoves` causam metade do poder-base quando atingem o lado protegido e vêm do lado adversário.
+- O temporizador é controlado separadamente do Discordant Field e decrementado no fim de cada turno.
+- Se os dois efeitos estiverem ativos, suas reduções são aplicadas em sequência no cálculo do poder-base.
+
+A proteção foi modelada como efeito de equipe/lado, pois a especificação aprovada não restringiu a proteção a apenas um Pokémon. A ativação e a expiração ainda não têm texto exclusivo. Implementação estática gravada; compilação e teste em ROM continuam pendentes.
