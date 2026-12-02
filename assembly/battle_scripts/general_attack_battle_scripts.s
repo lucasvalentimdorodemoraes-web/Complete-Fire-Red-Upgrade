@@ -5409,6 +5409,7 @@ BattleScript_PledgeCombined:
 
 .global BS_228_FieldEffects
 BS_228_FieldEffects:
+	jumpifmove MOVE_DISCORDANT_FIELD DiscordantFieldBS
 	jumpifmove MOVE_PLASMAFISTS PlasmaFistsBS
 	attackcanceler
 	attackstring
@@ -5430,6 +5431,15 @@ GravityBringDownBS:
 	callasm PrintElectromagnetismFloatingStrings
 	goto BS_MOVE_END
 	
+DiscordantFieldBS:
+	attackcanceler
+	attackstring
+	ppreduce
+	attackanimation
+	waitanimation
+	callasm SetDiscordantField
+	goto BS_MOVE_END
+
 PlasmaFistsBS:
 	setmoveeffect MOVE_EFFECT_ION_DELUGE | MOVE_EFFECT_CERTAIN
 	goto BS_STANDARD_HIT
