@@ -794,6 +794,12 @@ void SetSonicBarrier(void)
 	gNewBS->SonicBarrierTimers[gBankAttacker] = 2; //Retain protection through the opponent's next turn.
 }
 
+void SetEchoingRhythm(void)
+{
+	gNewBS->EchoingRhythmReady[gBankAttacker] = TRUE;
+	gNewBS->EchoingRhythmUsedThisTurn[gBankAttacker] = FALSE;
+}
+
 void DoBattleFieldEffect(void)
 {
 	u32 i;
