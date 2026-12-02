@@ -3333,6 +3333,13 @@ static u16 GetBasePower(struct DamageCalc* data)
 				power = MathMin(200, power + (40 * gNewBS->EchoedVoiceDamageScale));
 			break;
 
+		case MOVE_FEEDBACK:
+			if (!(data->specialFlags & FLAG_CHECKING_FROM_MENU)
+			&& gNewBS->lastTurnMoves[bankDef] != MOVE_NONE
+			&& gSpecialMoveFlags[gNewBS->lastTurnMoves[bankDef]].gSoundMoves)
+				power *= 2;
+			break;
+
 		case MOVE_FACADE:
 			if (data->atkStatus1 & STATUS_ANY)
 				power *= 2;
