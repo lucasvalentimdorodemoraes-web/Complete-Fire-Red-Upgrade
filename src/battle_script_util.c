@@ -789,6 +789,11 @@ void SetResonanceGuard(void)
 	gNewBS->ResonanceGuardTimers[SIDE(gBankAttacker)] = 5;
 }
 
+void SetSonicBarrier(void)
+{
+	gNewBS->SonicBarrierTimers[gBankAttacker] = 2; //Retain protection through the opponent's next turn.
+}
+
 void DoBattleFieldEffect(void)
 {
 	u32 i;
