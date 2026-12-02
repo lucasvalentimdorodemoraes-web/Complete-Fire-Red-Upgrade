@@ -318,3 +318,15 @@ Resonance Guard agora possui um ramo próprio no efeito `EFFECT_FIELD_EFFECTS`:
 - Se os dois efeitos estiverem ativos, suas reduções são aplicadas em sequência no cálculo do poder-base.
 
 A proteção foi modelada como efeito de equipe/lado, pois a especificação aprovada não restringiu a proteção a apenas um Pokémon. A ativação e a expiração ainda não têm texto exclusivo. Implementação estática gravada; compilação e teste em ROM continuam pendentes.
+
+
+## Sonic Barrier — implementação funcional inicial (2026-12-01)
+
+Sonic Barrier agora ativa uma proteção seletiva no Pokémon que usa o golpe:
+
+- A proteção dura até o fim do próximo turno do oponente (temporizador interno inicializado para dois ciclos de fim de turno, pois o primeiro ocorre imediatamente após a ativação).
+- A rotina de proteção verifica a lista central `gSoundMoves` e bloqueia apenas golpes sonoros vindos do lado adversário.
+- Golpes não sonoros continuam atingindo normalmente; a implementação não reutiliza Protect genérico.
+- O teste não altera os resultados de simulação da IA quando a rotina é chamada sem aplicar efeitos reais.
+
+A ativação ainda não tem texto exclusivo e a duração precisa ser confirmada em batalha após a compilação. Implementação estática gravada; não há teste em ROM.
