@@ -32,7 +32,8 @@ Os dois loops de análise de fraquezas em `src/build_pokemon.c` percorrem até `
 
 ## Ainda não implementado
 
-- Ícone de Sound no menu de golpes e nos indicadores de batalha.
+- Ícone final de Sound no menu de golpes.
+- Arte final do indicador de batalha: por enquanto, `src/battle_indicators.c` já tem um quadro de segurança para o novo ID, mas ele reutiliza temporariamente o quadro Mystery para evitar acesso fora do array.
 - Inclusão do tipo Sound em quaisquer sistemas que usem listas fixas ou limites explícitos ainda não auditados.
 - Movimentos do tipo Som e seus efeitos especiais.
 - Pokémon e formas com tipo Som via DPE.
