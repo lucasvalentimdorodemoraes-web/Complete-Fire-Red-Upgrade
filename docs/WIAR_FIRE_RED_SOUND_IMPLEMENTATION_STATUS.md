@@ -224,3 +224,34 @@ O maior nome aprovado é `Vibrating Crash`, com 15 caracteres contando o espaço
 Não alterei `MOVE_NAME_LENGTH`, `MAX_LENGTH` nem a tabela de nomes: fazê-lo sem controlar a largura real das janelas pode fazer os nomes invadirem a área vizinha ou serem cortados visualmente. Para manter os nomes aprovados integralmente, a solução exige um patch específico da janela no código/assembly da ROM base ou uma alteração de layout que só pode ser validada após compilar e abrir a ROM em emulador.
 
 Nenhum nome foi abreviado e nenhum valor de PP/precisão foi inventado. Os dados de batalha e os efeitos especiais continuam pendentes de integração.
+
+
+## Implementação inicial dos 18 golpes WIAR — registro de dados
+
+Foi feita uma primeira integração de dados na branch `wiar-dev`:
+
+- Reservados os IDs `0x39B` a `0x3AC` para os 18 golpes, sem deslocar os IDs anteriores.
+- Inseridos os 18 nomes e descrições em inglês.
+- Inseridas entradas em `gBattleMoves` com tipo `TYPE_SOUND`, poder, precisão e PP.
+- Todos os 18 foram adicionados à lista `gSoundMoves`, para que as regras gerais de golpes sonoros os reconheçam.
+- Vibrating Crash foi adicionado à lista de recoil de 25%.
+- Os nomes passaram a aceitar até 15 caracteres no armazenamento (`MOVE_NAME_LENGTH`) e 16 na tabela de texto.
+- Os valores de PP que não tinham sido especificados foram preenchidos como valores técnicos iniciais: Sonic Burst 20; Resonant Wave 15; Echo Strike 20; Shatter Tone 10; Vibrating Crash 10; Sonic Lance 10; Dissonant Roar 15; Frequency Break 15; Mute Pulse 15; Feedback 15; Damping Wave 20; Overtone 10; e os cinco golpes de campo/defesa restantes 10. Feedback recebeu precisão inicial de 100%.
+
+### Estado real após esta integração
+
+**Os 18 golpes agora estão registrados nos dados-base, mas ainda não estão funcionalmente completos.** Esta alteração não implementa a lógica customizada necessária para:
+- Echo Strike ignorar reduções de precisão do usuário;
+- Sonic Lance ignorar boosts de Sp. Def do alvo;
+- Mute Pulse bloquear golpes sonoros por dois turnos;
+- Feedback dobrar o poder conforme o golpe usado pelo alvo no turno anterior;
+- Overtone condicionar o flinch à existência de atributos reduzidos;
+- Discordant Field reduzir em 25% o dano de golpes sonoros adversários por cinco turnos;
+- Resonance Guard reduzir em 50% o dano sonoro recebido por cinco turnos;
+- Rising Pitch aumentar Speed e Sp. Def em um estágio cada;
+- Echoing Rhythm fortalecer o próximo golpe sonoro do usuário em 50%;
+- Sonic Barrier bloquear apenas golpes sonoros por um turno.
+
+Os efeitos nativos usados como base em alguns desses registros ainda precisam ser validados contra os scripts do motor. Em particular, os comportamentos acima não devem ser considerados implementados apenas porque existe uma entrada de dados. A largura visual das janelas do menu também precisa ser validada em ROM com os nomes de 15 caracteres.
+
+Não houve compilação nem teste em emulador nesta etapa. Portanto, este commit é uma integração inicial de dados, não uma ROM final nem uma implementação completa dos 18 golpes.
