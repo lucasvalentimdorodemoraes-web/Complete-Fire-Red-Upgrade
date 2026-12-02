@@ -287,3 +287,8 @@ Rising Pitch mantém o efeito de dados `EFFECT_DEF_SPD_UP`, mas agora recebe um 
 ## Ajuste preventivo — Sonic Barrier
 
 Sonic Barrier foi retirado do efeito genérico `EFFECT_PROTECT`, pois isso bloquearia todos os ataques e contrariaria o requisito de bloquear apenas golpes sonoros. Enquanto o bloqueio seletivo não estiver implementado, o golpe permanece explicitamente como placeholder sem o Protect incorreto. O efeito de proteção seletiva ainda está pendente.
+
+
+## Feedback — implementação inicial
+
+Feedback agora dobra seu poder-base de 65 para 130 quando o alvo usou um golpe marcado como sonoro no turno anterior. Para evitar que a ordem dos ataques no turno atual altere a condição, o projeto salva uma cópia de `gLastUsedMoves` em `gNewBS->lastTurnMoves` no início da montagem da ordem de ações. A checagem usa a tabela `gSpecialMoveFlags[].gSoundMoves`, portanto acompanha a lista central de golpes sonoros. A condição não altera a exibição de poder no menu. Verificação estática dos três pontos de integração concluída; build e teste em ROM ainda pendentes.
