@@ -439,6 +439,12 @@ u8 TurnBasedEffects(void)
 				break;
 
 			case ET_Wish:
+				if (gNewBS->EchoingRhythmUsedThisTurn[gActiveBattler])
+				{
+					gNewBS->EchoingRhythmReady[gActiveBattler] = FALSE;
+					gNewBS->EchoingRhythmUsedThisTurn[gActiveBattler] = FALSE;
+				}
+
 				if (gNewBS->SonicBarrierTimers[gActiveBattler] > 0)
 					--gNewBS->SonicBarrierTimers[gActiveBattler];
 
