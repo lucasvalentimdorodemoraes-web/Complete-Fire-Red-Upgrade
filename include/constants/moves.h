@@ -1,6 +1,6 @@
 #pragma once
 
-#define MOVE_NAME_LENGTH 12
+#define MOVE_NAME_LENGTH 15
 
 #define MOVE_NONE 0x0
 #define MOVE_POUND 0x1
