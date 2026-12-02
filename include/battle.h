@@ -752,6 +752,7 @@ struct NewBattleStruct
 	u8 HealBlockTimers[MAX_BATTLERS_COUNT];
 	u8 LaserFocusTimers[MAX_BATTLERS_COUNT];
 	u8 ThroatChopTimers[MAX_BATTLERS_COUNT];
+	u8 SonicBarrierTimers[MAX_BATTLERS_COUNT];
 	u8 EmbargoTimers[MAX_BATTLERS_COUNT];
 	u8 ElectrifyTimers[MAX_BATTLERS_COUNT];
 	u8 SlowStartTimers[MAX_BATTLERS_COUNT];
