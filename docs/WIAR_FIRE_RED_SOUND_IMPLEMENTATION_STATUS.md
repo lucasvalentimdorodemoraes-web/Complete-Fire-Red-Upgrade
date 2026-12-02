@@ -51,3 +51,27 @@ As alterações acima foram gravadas na branch, mas ainda não foram compiladas.
 - Portanto, `0x39B` é o primeiro índice livre aparente, mas ainda não foi reservado nem usado.
 - Os 18 golpes aprovados não devem ser inseridos apenas em `moves.h`: também precisam de entradas em `gBattleMoves`, nomes localizados, flags especiais em `assembly/data/move_tables.json`, e validação dos arrays/rotinas que dependem de `MOVES_COUNT` e dos limites Z/Max/G-Max.
 - Os nomes de golpes têm limite de 12 caracteres em `MOVE_NAME_LENGTH`; alguns nomes aprovados ultrapassam esse limite e precisarão de abreviação de exibição ou ajuste do limite, sem alterar os nomes oficiais apresentados ao jogador sem decisão de design.
+
+## Nova etapa de auditoria — classificação de golpes sonoros
+
+Arquivo verificado: `assembly/data/move_tables.json`.
+
+O CFRU possui a lista `gSoundMoves`, consumida por `CheckSoundMove(move)`. Ela é independente do tipo elemental e já inclui golpes de vários tipos, como Growl, Roar, Sing, Bug Buzz, Boomburst e Overdrive.
+
+Decisão de implementação:
+- Manter integralmente a lista original `gSoundMoves`.
+- Os 18 golpes WIAR foram concebidos como golpes baseados em som; cada um deverá ser incluído nessa lista quando seus IDs forem definidos.
+- Não substituir nem remover golpes originais da lista.
+- Mute Pulse também deverá interagir com o bloqueio existente de golpes sonoros, mas seu próprio comportamento de status precisa ser implementado e testado separadamente.
+
+## IDs e nomes — confirmação
+
+- `include/constants/moves.h` define `MOVE_NAME_LENGTH 12`.
+- O maior ID atual continua sendo `0x39A`; o primeiro índice livre aparente é `0x39B`.
+- A tabela de dados de batalha contém uma tabela principal `gBattleMoves` e tabelas auxiliares de poder de Z/Max.
+- A tentativa de localizar o arquivo de nomes por dois caminhos presumidos não encontrou o arquivo; portanto, nenhum nome ou ID foi escrito ainda.
+- Alguns nomes aprovados são maiores que o limite atual de 12 caracteres. Antes de alterar o limite global, é necessário localizar a rotina/arquivo de strings e verificar os buffers e a interface.
+
+## Próxima ação técnica
+
+Localizar o arquivo real de nomes de golpes e os limites de arrays gerados pelo build. Depois disso, adicionar os 18 IDs e dados básicos em uma única alteração coordenada. Efeitos especiais como Feedback, Overtone, Discordant Field, Resonance Guard, Echoing Rhythm e Sonic Barrier continuarão separados até serem implementados no motor de batalha.
