@@ -261,7 +261,7 @@ Não houve compilação nem teste em emulador nesta etapa. Portanto, este commit
 
 Foram implementados dois comportamentos adicionais na branch `wiar-dev`:
 
-- **Echo Strike:** a precisão passa a usar o estágio neutro de Accuracy do usuário, ignorando reduções/aumentos desse atributo. A evasão do alvo continua sendo considerada normalmente.
+- **Echo Strike:** a precisão ignora estágios negativos de Accuracy do usuário, mas preserva estágios positivos. A evasão do alvo continua sendo considerada normalmente.
 - **Sonic Lance:** foi adicionado à flag interna `gIgnoreStatChangesMoves`, que faz o cálculo de dano ignorar os estágios defensivos do alvo. Como o golpe é especial, isso faz o dano ignorar os aumentos de Sp. Def, conforme o efeito pretendido. A flag também ignora Defense, mas esse atributo não participa do dano de um golpe especial.
 
 Os arquivos JSON foram novamente lidos e validados como JSON válido; a condição de Echo Strike foi confirmada no código-fonte. Ainda não foi possível compilar/testar a ROM nesta etapa.
