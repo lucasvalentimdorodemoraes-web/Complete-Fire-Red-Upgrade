@@ -255,3 +255,15 @@ Foi feita uma primeira integração de dados na branch `wiar-dev`:
 Os efeitos nativos usados como base em alguns desses registros ainda precisam ser validados contra os scripts do motor. Em particular, os comportamentos acima não devem ser considerados implementados apenas porque existe uma entrada de dados. A largura visual das janelas do menu também precisa ser validada em ROM com os nomes de 15 caracteres.
 
 Não houve compilação nem teste em emulador nesta etapa. Portanto, este commit é uma integração inicial de dados, não uma ROM final nem uma implementação completa dos 18 golpes.
+
+
+## Implementação de dois efeitos especiais — 2026-12-02
+
+Foram implementados dois comportamentos adicionais na branch `wiar-dev`:
+
+- **Echo Strike:** a precisão passa a usar o estágio neutro de Accuracy do usuário, ignorando reduções/aumentos desse atributo. A evasão do alvo continua sendo considerada normalmente.
+- **Sonic Lance:** foi adicionado à flag interna `gIgnoreStatChangesMoves`, que faz o cálculo de dano ignorar os estágios defensivos do alvo. Como o golpe é especial, isso faz o dano ignorar os aumentos de Sp. Def, conforme o efeito pretendido. A flag também ignora Defense, mas esse atributo não participa do dano de um golpe especial.
+
+Os arquivos JSON foram novamente lidos e validados como JSON válido; a condição de Echo Strike foi confirmada no código-fonte. Ainda não foi possível compilar/testar a ROM nesta etapa.
+
+Restam os demais efeitos customizados e a validação completa do build.
