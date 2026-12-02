@@ -1,4 +1,4 @@
-MAX_LENGTH=12
+MAX_LENGTH=16
 FILL_FF=True
 
 #org @gMoveNames
@@ -2770,3 +2770,57 @@ Rapid Flow
 
 #org @NAME_G_MAX_RAPID_FLOW_S
 Rapid Flow
+
+#org @NAME_SONIC_BURST
+Sonic Burst
+
+#org @NAME_RESONANT_WAVE
+Resonant Wave
+
+#org @NAME_ECHO_STRIKE
+Echo Strike
+
+#org @NAME_SHATTER_TONE
+Shatter Tone
+
+#org @NAME_VIBRATING_CRASH
+Vibrating Crash
+
+#org @NAME_SONIC_LANCE
+Sonic Lance
+
+#org @NAME_DISSONANT_ROAR
+Dissonant Roar
+
+#org @NAME_FREQUENCY_BREAK
+Frequency Break
+
+#org @NAME_MUTE_PULSE
+Mute Pulse
+
+#org @NAME_FEEDBACK
+Feedback
+
+#org @NAME_DAMPING_WAVE
+Damping Wave
+
+#org @NAME_OVERTONE
+Overtone
+
+#org @NAME_DISCORDANT_FIELD
+Discordant Field
+
+#org @NAME_HARMONIC_FOCUS
+Harmonic Focus
+
+#org @NAME_RESONANCE_GUARD
+Resonance Guard
+
+#org @NAME_RISING_PITCH
+Rising Pitch
+
+#org @NAME_ECHOING_RHYTHM
+Echoing Rhythm
+
+#org @NAME_SONIC_BARRIER
+Sonic Barrier
