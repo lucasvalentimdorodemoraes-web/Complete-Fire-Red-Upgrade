@@ -89,6 +89,7 @@ enum EndTurnEffects
 	ET_G_Max_Volcalith_Timer,
 	ET_Aurora_Veil,
 	ET_Discordant_Field_Timer,
+	ET_Resonance_Guard_Timer,
 	ET_Trick_Room_Timer,
 	ET_Gravity_Timer,
 	ET_Water_Sport_Timer,
@@ -1314,6 +1315,18 @@ u8 TurnBasedEffects(void)
 				{
 					if (gNewBS->DiscordantFieldTimers[gBattleStruct->turnEffectsBank] > 0)
 						--gNewBS->DiscordantFieldTimers[gBattleStruct->turnEffectsBank];
+					break;
+				}
+
+				++gBattleStruct->turnEffectsTracker;
+				gBattleStruct->turnEffectsBank = 0;
+
+				__attribute__ ((fallthrough));
+			case ET_Resonance_Guard_Timer:
+				if (gBattleStruct->turnEffectsBank < NUM_BATTLE_SIDES)
+				{
+					if (gNewBS->ResonanceGuardTimers[gBattleStruct->turnEffectsBank] > 0)
+						--gNewBS->ResonanceGuardTimers[gBattleStruct->turnEffectsBank];
 					break;
 				}
 
