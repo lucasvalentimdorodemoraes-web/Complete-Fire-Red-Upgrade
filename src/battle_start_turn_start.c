@@ -876,6 +876,9 @@ void CleanUpExtraTurnValues(void)
 void SetActionsAndBanksTurnOrder(void)
 {
 	s32 turnOrderId = 0;
+	// Preserve the previous turn's selected moves before this turn's actions can overwrite them.
+	for (u32 bank = 0; bank < MAX_BATTLERS_COUNT; ++bank)
+		gNewBS->lastTurnMoves[bank] = gLastUsedMoves[bank];
 	s32 i, j;
 
 	if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
