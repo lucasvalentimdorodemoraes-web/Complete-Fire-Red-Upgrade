@@ -88,6 +88,7 @@ enum EndTurnEffects
 	ET_G_Max_Cannonade_Timer,
 	ET_G_Max_Volcalith_Timer,
 	ET_Aurora_Veil,
+	ET_Discordant_Field_Timer,
 	ET_Trick_Room_Timer,
 	ET_Gravity_Timer,
 	ET_Water_Sport_Timer,
@@ -1301,6 +1302,18 @@ u8 TurnBasedEffects(void)
 						gBattleTextBuff1[4] = EOS;
 						effect++;
 					}
+					break;
+				}
+
+				++gBattleStruct->turnEffectsTracker;
+				gBattleStruct->turnEffectsBank = 0;
+
+				__attribute__ ((fallthrough));
+			case ET_Discordant_Field_Timer:
+				if (gBattleStruct->turnEffectsBank < NUM_BATTLE_SIDES)
+				{
+					if (gNewBS->DiscordantFieldTimers[gBattleStruct->turnEffectsBank] > 0)
+						--gNewBS->DiscordantFieldTimers[gBattleStruct->turnEffectsBank];
 					break;
 				}
 
