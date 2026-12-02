@@ -103,3 +103,42 @@ Vários nomes aprovados para WIAR ultrapassam 12 caracteres (por exemplo, Vibrat
 3. Reservar os IDs seguintes a `0x39A`, atualizar `LAST_MOVE_INDEX`/`MOVES_COUNT`, e adicionar nomes/descrições.
 4. Implementar separadamente os efeitos especiais dos 18 golpes e adicioná-los à tabela de golpes sonoros.
 5. Compilar e testar somente depois de os dados e scripts estarem consistentes.
+
+
+## Auditoria adicional — armazenamento dos nomes e reaproveitamento de efeitos
+
+- `include/battle.h` declara `gDisplayedStringBattle[300]`; portanto, o buffer temporário de texto não é o limite de 12 caracteres.
+- `src/move_menu.c` declara `gMoveNames[][MOVE_NAME_LENGTH + 1]` e copia os nomes para esse buffer. A largura efetiva da janela de seleção ainda precisa ser conferida antes de aumentar o limite para 16 (o maior nome aprovado tem 16 caracteres).
+- A tabela de nomes está identificada e o último ID existente é `0x39A`; os próximos IDs numéricos aparentes seriam `0x39B` a `0x3AC`, mas ainda não foram reservados.
+
+### Efeitos existentes que podem ser reutilizados sem mudar o conceito aprovado
+
+| Golpe WIAR | Efeito nativo candidato |
+|---|---|
+| Sonic Burst | `EFFECT_HIT` |
+| Resonant Wave | `EFFECT_SPECIAL_DEFENSE_DOWN_HIT` |
+| Shatter Tone | `EFFECT_FLINCH_HIT` |
+| Vibrating Crash | `EFFECT_RECOIL` (validar taxa de recoil configurada) |
+| Dissonant Roar | `EFFECT_ATTACK_DOWN_HIT` |
+| Frequency Break | `EFFECT_SPEED_DOWN_HIT` |
+| Damping Wave | `EFFECT_SPEED_DOWN` |
+| Harmonic Focus | `EFFECT_SPECIAL_ATTACK_UP_2` |
+| Rising Pitch | `EFFECT_DEF_SPD_UP` |
+
+### Efeitos que exigem lógica própria ou validação adicional
+
+- Echo Strike: ignorar apenas reduções de precisão do usuário, sem virar um golpe que nunca erra.
+- Sonic Lance: ignorar apenas os aumentos de Sp. Def do alvo, sem apagar outros atributos.
+- Mute Pulse: bloquear golpes sonoros por dois turnos e integrar com a lógica de Throat Chop.
+- Feedback: dobrar o poder se o alvo usou golpe sonoro no turno anterior.
+- Overtone: chance de flinch condicionada a qualquer atributo do alvo estar reduzido.
+- Discordant Field: reduzir em 25% o dano dos golpes sonoros adversários por cinco turnos.
+- Resonance Guard: reduzir em 50% o dano recebido de golpes sonoros por cinco turnos.
+- Echoing Rhythm: fortalecer em 50% o próximo golpe sonoro do usuário.
+- Sonic Barrier: proteção de um turno contra golpes sonoros, sem proteger contra os demais.
+
+Os efeitos nativos são apenas candidatos: é necessário verificar seus scripts, chances secundárias e flags antes de associá-los aos novos IDs. Não foram alterados dados de golpes nesta etapa.
+
+### Dados ainda não definidos na especificação aprovada
+
+A lista original não especificou PP para os 18 golpes e não especificou precisão para Feedback. Esses campos devem receber valores técnicos provisórios documentados ou ser confirmados antes de concluir os dados de batalha; não devem ser apresentados como valores originalmente aprovados.
