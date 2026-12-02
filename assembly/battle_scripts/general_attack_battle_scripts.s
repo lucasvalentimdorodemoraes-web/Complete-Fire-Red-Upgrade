@@ -5410,6 +5410,7 @@ BattleScript_PledgeCombined:
 .global BS_228_FieldEffects
 BS_228_FieldEffects:
 	jumpifmove MOVE_DISCORDANT_FIELD DiscordantFieldBS
+	jumpifmove MOVE_RESONANCE_GUARD ResonanceGuardBS
 	jumpifmove MOVE_PLASMAFISTS PlasmaFistsBS
 	attackcanceler
 	attackstring
@@ -5438,6 +5439,15 @@ DiscordantFieldBS:
 	attackanimation
 	waitanimation
 	callasm SetDiscordantField
+	goto BS_MOVE_END
+
+ResonanceGuardBS:
+	attackcanceler
+	attackstring
+	ppreduce
+	attackanimation
+	waitanimation
+	callasm SetResonanceGuard
 	goto BS_MOVE_END
 
 PlasmaFistsBS:
