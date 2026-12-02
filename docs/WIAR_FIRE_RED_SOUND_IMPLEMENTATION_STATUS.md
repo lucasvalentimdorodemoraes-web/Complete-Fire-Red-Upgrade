@@ -282,3 +282,8 @@ O script de `EFFECT_FLINCH_HIT` agora direciona Overtone para um ramo próprio. 
 ## Rising Pitch — implementação inicial
 
 Rising Pitch mantém o efeito de dados `EFFECT_DEF_SPD_UP`, mas agora recebe um desvio específico no script desse efeito. O ramo próprio aumenta Speed e Sp. Def em um estágio cada, em vez de Defense e Speed. Os outros golpes que usam o efeito 200 mantêm o comportamento original. Verificação estática concluída; build e teste na ROM ainda pendentes.
+
+
+## Ajuste preventivo — Sonic Barrier
+
+Sonic Barrier foi retirado do efeito genérico `EFFECT_PROTECT`, pois isso bloquearia todos os ataques e contrariaria o requisito de bloquear apenas golpes sonoros. Enquanto o bloqueio seletivo não estiver implementado, o golpe permanece explicitamente como placeholder sem o Protect incorreto. O efeito de proteção seletiva ainda está pendente.
