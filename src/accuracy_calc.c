@@ -191,6 +191,15 @@ bool8 ProtectAffects(u16 move, u8 bankAtk, u8 bankDef, bool8 set)
 	u8 target = GetBaseMoveTarget(move, bankAtk);
 	u8 defSide = SIDE(bankDef);
 
+	if (move < MOVES_COUNT
+	&& gNewBS->SonicBarrierTimers[bankDef] > 0
+	&& gSpecialMoveFlags[move].gSoundMoves
+	&& SIDE(bankAtk) != defSide)
+	{
+		gNewBS->missStringId[bankDef] = gBattleCommunication[6] = 1;
+		return TRUE;
+	}
+
 	#ifdef ABILITY_UNSEENFIST
 	if (protectFlag && IsContactMove(move, bankAtk, bankDef) && ABILITY(bankAtk) == ABILITY_UNSEENFIST) //Uses IsContactMove instead of CheckContact because Protective Pads don't affect this Ability
 		protectFlag = FALSE;
