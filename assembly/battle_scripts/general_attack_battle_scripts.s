@@ -4335,6 +4335,7 @@ RaiseUserAtkAcc_Acc:
 .global BS_200_RaiseUserDefSpeed @;Was Blaze Kick
 BS_200_RaiseUserDefSpeed:
 	attackcanceler
+	jumpifmove MOVE_RISING_PITCH RisingPitchBS
 	attackstring
 	ppreduce
 	jumpifstat BANK_TARGET LESSTHAN STAT_DEF STAT_MAX RaiseUserDefSpeed_Def
@@ -4353,6 +4354,31 @@ RaiseUserDefSpeed_Def:
 
 RaiseUserDefSpeed_Evasion:
 	setstatchanger STAT_SPD | INCREASE_1
+	statbuffchange STAT_ATTACKER | STAT_BS_PTR | STAT_CERTAIN BS_MOVE_END
+	jumpifbyte EQUALS MULTISTRING_CHOOSER 0x2 BS_MOVE_END
+	printfromtable gStatUpStringIds
+	waitmessage DELAY_1SECOND
+	goto BS_MOVE_END
+
+RisingPitchBS:
+	attackstring
+	ppreduce
+	jumpifstat BANK_ATTACKER LESSTHAN STAT_SPD STAT_MAX RisingPitch_Spd
+	jumpifstat BANK_ATTACKER EQUALS STAT_SPDEF STAT_MAX BattleScript_CantRaiseMultipleStats
+
+RisingPitch_Spd:
+	attackanimation
+	waitanimation
+	setbyte STAT_ANIM_PLAYED 0x0
+	playstatchangeanimation BANK_ATTACKER, STAT_ANIM_SPD | STAT_ANIM_SPDEF, STAT_ANIM_UP | STAT_ANIM_IGNORE_ABILITIES
+	setstatchanger STAT_SPD | INCREASE_1
+	statbuffchange STAT_ATTACKER | STAT_BS_PTR | STAT_CERTAIN RisingPitch_SpDef
+	jumpifbyte EQUALS MULTISTRING_CHOOSER 0x2 RisingPitch_SpDef
+	printfromtable gStatUpStringIds
+	waitmessage DELAY_1SECOND
+
+RisingPitch_SpDef:
+	setstatchanger STAT_SPDEF | INCREASE_1
 	statbuffchange STAT_ATTACKER | STAT_BS_PTR | STAT_CERTAIN BS_MOVE_END
 	jumpifbyte EQUALS MULTISTRING_CHOOSER 0x2 BS_MOVE_END
 	printfromtable gStatUpStringIds
