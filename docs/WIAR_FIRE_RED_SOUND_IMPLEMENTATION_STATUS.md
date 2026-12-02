@@ -330,3 +330,15 @@ Sonic Barrier agora ativa uma proteção seletiva no Pokémon que usa o golpe:
 - O teste não altera os resultados de simulação da IA quando a rotina é chamada sem aplicar efeitos reais.
 
 A ativação ainda não tem texto exclusivo e a duração precisa ser confirmada em batalha após a compilação. Implementação estática gravada; não há teste em ROM.
+
+
+## Echoing Rhythm — implementação funcional inicial (2026-12-01)
+
+Echoing Rhythm agora prepara o próximo golpe sonoro causador de dano do usuário:
+
+- O golpe ativa uma marca individual no Pokémon que o utilizou.
+- O próximo golpe listado em `gSoundMoves`, com poder-base maior que zero, recebe +50% de poder-base.
+- A marca é consumida no fim do turno em que o golpe fortalecido foi usado; golpes de status não a consomem.
+- A rotina de cálculo da IA pode considerar o bônus sem consumir a marca, e a exibição no menu não consome a marca.
+
+A lógica está integrada ao cálculo de poder e ao ciclo de fim de turno. Ainda precisa ser validada em batalha, especialmente em ataques com múltiplos alvos/múltiplos acertos. Não houve compilação nem teste em ROM.
