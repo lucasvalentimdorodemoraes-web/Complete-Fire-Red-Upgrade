@@ -15277,7 +15277,7 @@ const struct BattleMove gBattleMoves[] =
 
 	[MOVE_SONIC_BARRIER] =
 	{
-		.effect = EFFECT_ATTACK_BLOCKERS, // Placeholder until sound-only protection is implemented.
+		.effect = EFFECT_ATTACK_BLOCKERS,
 		.power = 0,
 		.type = TYPE_SOUND,
 		.accuracy = 0,
