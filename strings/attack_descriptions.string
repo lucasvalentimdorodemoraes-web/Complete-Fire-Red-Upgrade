@@ -1462,3 +1462,91 @@ G-Max Single Strike\nUrshifu's signature move.\nIt bypasses the\nuse of Max Guar
 
 #org @DESC_G_MAX_RAPID_FLOW
 G-Max Rapid Strike\nUrshifu's signature move.\nIt bypasses the\nuse of Max Guard.
+
+#org @DESC_SONIC_BURST
+A focused blast of sound
+strikes the target.
+
+#org @DESC_RESONANT_WAVE
+A resonant wave strikes
+the target. It may lower
+the target's Sp. Def.
+
+#org @DESC_ECHO_STRIKE
+The user attacks with an
+echoing strike.
+
+#org @DESC_SHATTER_TONE
+A harsh tone attacks
+the target. It may make
+the target flinch.
+
+#org @DESC_VIBRATING_CRASH
+The user crashes into
+the target with a
+vibrating impact. The
+user also takes damage.
+
+#org @DESC_SONIC_LANCE
+The user fires a lance
+of concentrated sound.
+
+#org @DESC_DISSONANT_ROAR
+A dissonant roar strikes
+the target. It may lower
+the target's Attack.
+
+#org @DESC_FREQUENCY_BREAK
+A disruptive frequency
+strikes the target. It
+may lower the target's
+Speed.
+
+#org @DESC_MUTE_PULSE
+A pulse of silence
+prevents the target from
+using sound-based moves.
+
+#org @DESC_FEEDBACK
+The sound reverberates.
+Its power doubles if the
+target used a sound move
+on the previous turn.
+
+#org @DESC_DAMPING_WAVE
+A damping wave lowers
+the target's Speed.
+
+#org @DESC_OVERTONE
+A piercing overtone
+attacks. It may make a
+weakened target flinch.
+
+#org @DESC_DISCORDANT_FIELD
+For five turns, opposing
+sound-based moves deal
+less damage.
+
+#org @DESC_HARMONIC_FOCUS
+The user focuses its
+inner resonance, sharply
+raising its Sp. Atk.
+
+#org @DESC_RESONANCE_GUARD
+For five turns, the user
+takes less damage from
+sound-based moves.
+
+#org @DESC_RISING_PITCH
+The user's Speed and
+Sp. Def are raised.
+
+#org @DESC_ECHOING_RHYTHM
+The user's next sound
+move gains increased
+power.
+
+#org @DESC_SONIC_BARRIER
+The user protects itself
+from sound-based moves
+for one turn.
