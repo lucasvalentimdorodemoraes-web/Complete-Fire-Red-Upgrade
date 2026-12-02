@@ -679,11 +679,34 @@ ReflectTypeBS:
 .global BS_031_Flinch
 BS_031_Flinch:
 	setmoveeffect MOVE_EFFECT_FLINCH
+	jumpifmove MOVE_OVERTONE OvertoneBS
 	jumpifmove MOVE_THUNDERFANG ThunderFangBS
 	jumpifmove MOVE_FIREFANG FireFangBS
 	jumpifmove MOVE_ICEFANG IceFangBS
 	goto BS_STANDARD_HIT
 	
+@;@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+OvertoneBS:
+	attackcanceler
+	accuracycheck BS_MOVE_MISSED 0x0
+	call STANDARD_DAMAGE
+	jumpifmovehadnoeffect BS_MOVE_FAINT
+	jumpifstat BANK_TARGET LESSTHAN STAT_ATK 6 OvertoneTryFlinch
+	jumpifstat BANK_TARGET LESSTHAN STAT_DEF 6 OvertoneTryFlinch
+	jumpifstat BANK_TARGET LESSTHAN STAT_SPD 6 OvertoneTryFlinch
+	jumpifstat BANK_TARGET LESSTHAN STAT_SPATK 6 OvertoneTryFlinch
+	jumpifstat BANK_TARGET LESSTHAN STAT_SPDEF 6 OvertoneTryFlinch
+	jumpifstat BANK_TARGET LESSTHAN STAT_ACC 6 OvertoneTryFlinch
+	jumpifstat BANK_TARGET LESSTHAN STAT_EVASION 6 OvertoneTryFlinch
+	goto BS_MOVE_FAINT
+
+OvertoneTryFlinch:
+	seteffectwithchancetarget
+	goto BS_MOVE_FAINT
+
+@;@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
 ThunderFangBS:
 	attackcanceler
 	accuracycheck BS_MOVE_MISSED 0x0
