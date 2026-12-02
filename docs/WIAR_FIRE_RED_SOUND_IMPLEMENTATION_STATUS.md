@@ -204,3 +204,23 @@ Os 18 golpes ainda não têm PP definidos na especificação aprovada. Feedback 
 A auditoria dos arquivos, IDs, nomes, descrições, flags sonoras e dependências da interface está concluída. **A implementação dos 18 golpes não está concluída**: nenhum dos 18 IDs, nomes, descrições ou dados de batalha foi inserido nesta etapa, pois os efeitos especiais e a exibição de nomes longos ainda não estão validados. Não houve compilação nem teste em ROM.
 
 Para fechar a implementação de forma segura, ainda será necessário resolver a exibição dos nomes completos, definir os campos ausentes (PP e precisão de Feedback), implementar os nove comportamentos especiais e então integrar os 18 golpes em todas as tabelas relacionadas antes da compilação.
+
+
+## Continuação — limite real da janela de golpes no FireRed
+
+A inspeção de `src/move_menu.c` confirmou o caminho de exibição:
+
+- `MoveNameToDisplayedStringBattle()` copia `gMoveNames[move]` para `gDisplayedStringBattle`.
+- `MoveSelectionDisplayMoveNames()` envia o texto para as janelas 3, 4, 5 e 6 com `BattlePutTextOnWindow()`.
+- O buffer de exibição tem 300 bytes, mas a tabela `gMoveNames` continua limitada por `MOVE_NAME_LENGTH + 1`; aumentar somente o buffer temporário não resolve o corte do nome.
+- A implementação CFRU desta branch chama a função original FireRed em endereço fixo (`BattlePutTextOnWindow = 0x080D87BC | 1` no mapa de símbolos), e a árvore da branch não contém o fonte original da definição das janelas padrão de batalha (`sStandardBattleWindowTemplates`). Portanto, não é possível confirmar nem ampliar a largura dessas janelas apenas editando os arquivos de fonte disponíveis nesta branch.
+
+### Correção de contagem dos nomes
+
+O maior nome aprovado é `Vibrating Crash`, com 15 caracteres contando o espaço. `Discordant Field` e `Resonance Guard` também têm 15. `Harmonic Focus` e `Echoing Rhythm` têm 14. Assim, o limite de armazenamento precisa ser pelo menos 15 caracteres, mais o terminador.
+
+### Consequência para a implementação
+
+Não alterei `MOVE_NAME_LENGTH`, `MAX_LENGTH` nem a tabela de nomes: fazê-lo sem controlar a largura real das janelas pode fazer os nomes invadirem a área vizinha ou serem cortados visualmente. Para manter os nomes aprovados integralmente, a solução exige um patch específico da janela no código/assembly da ROM base ou uma alteração de layout que só pode ser validada após compilar e abrir a ROM em emulador.
+
+Nenhum nome foi abreviado e nenhum valor de PP/precisão foi inventado. Os dados de batalha e os efeitos especiais continuam pendentes de integração.
