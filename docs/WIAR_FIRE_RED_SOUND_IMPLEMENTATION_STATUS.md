@@ -342,3 +342,16 @@ Echoing Rhythm agora prepara o próximo golpe sonoro causador de dano do usuári
 - A rotina de cálculo da IA pode considerar o bônus sem consumir a marca, e a exibição no menu não consome a marca.
 
 A lógica está integrada ao cálculo de poder e ao ciclo de fim de turno. Ainda precisa ser validada em batalha, especialmente em ataques com múltiplos alvos/múltiplos acertos. Não houve compilação nem teste em ROM.
+
+
+## Validação estática consolidada — 2026-12-01
+
+Foi feita uma checagem de consistência na branch após as implementações recentes:
+
+- Os 18 golpes possuem constante em `include/constants/moves.h` e entrada em `gBattleMoves`.
+- `assembly/data/move_tables.json` foi lido com parser JSON e está sintaticamente válido; a lista `gSoundMoves` contém 47 entradas (29 originais + 18 golpes WIAR).
+- Os quatro novos auxiliares chamados pelos scripts — `SetDiscordantField`, `SetResonanceGuard`, `SetSonicBarrier` e `SetEchoingRhythm` — existem no código C e aparecem nos respectivos `callasm`.
+- Os temporizadores e flags correspondentes estão declarados em `NewBattleStruct`.
+- As entradas de Resonant Wave, Shatter Tone, Dissonant Roar e Frequency Break usam chances secundárias configuradas de 20%, 20%, 30% e 20%, respectivamente.
+
+Esta checagem é estática: não substitui a compilação ARM, o teste dos scripts pelo montador nem a execução em emulador. Os novos efeitos precisam de build para revelar erros de sintaxe/integração que a leitura do código não detecta.
